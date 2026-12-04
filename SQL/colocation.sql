@@ -357,9 +357,10 @@ INSERT INTO `favoris` (`id_favoris`, `id_listeFavoris`, `id_annonce`) VALUES
 --
 
 CREATE TABLE `liste_favoris` (
-  `id_listeFavoris` int NOT NULL,
-  `titre_liste` varchar(50) COLLATE utf8mb4_general_ci NOT NULL,
-  `id_utilisateur` int DEFAULT NULL
+  `id_listeFavoris` int(11) NOT NULL,
+  `titre_liste` varchar(50) NOT NULL,
+  `id_utilisateur` int(11) DEFAULT NULL,
+  `date_creation` date NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
