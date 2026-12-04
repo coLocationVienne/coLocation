@@ -364,9 +364,9 @@ CREATE TABLE `liste_favoris` (
 -- Déchargement des données de la table `liste_favoris`
 --
 
-INSERT INTO `liste_favoris` (`id_listeFavoris`, `titre_liste`, `id_utilisateur`) VALUES
-(1, 'jardin', 10),
-(2, 'important', 10);
+INSERT INTO `liste_favoris` (`id_listeFavoris`, `titre_liste`, `id_utilisateur`, `date_creation`) VALUES
+(1, 'jardin', 10, '2026-06-09'),
+(2, 'important', 10, '2026-06-09');
 
 -- --------------------------------------------------------
 

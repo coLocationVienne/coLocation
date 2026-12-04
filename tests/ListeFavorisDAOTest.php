@@ -62,4 +62,32 @@ class ListeFavorisDAOTest extends TestCase {
         $this->assertInstanceOf(ListeFavoris::class, $result);
         $this->assertEquals(1, $result->getIdListeFavoris());
     }
+
+    public function testDeleteRemovesFavoritesBeforeListInTransaction(): void {
+        $deleteFavorites = $this->createMock(\PDOStatement::class);
+        $deleteList = $this->createMock(\PDOStatement::class);
+
+        $this->dbMock->expects($this->once())->method('beginTransaction')->willReturn(true);
+        $this->dbMock->expects($this->exactly(2))->method('prepare')->willReturnCallback(
+            function (string $sql) use ($deleteFavorites, $deleteList): \PDOStatement {
+                if ($sql === 'DELETE FROM favoris WHERE id_listeFavoris = :id_liste') {
+                    return $deleteFavorites;
+                }
+
+                $this->assertSame(
+                    'DELETE FROM liste_favoris WHERE id_listeFavoris = :id_liste',
+                    $sql
+                );
+                return $deleteList;
+            }
+        );
+        $deleteFavorites->expects($this->once())->method('execute')
+            ->with(['id_liste' => 7])->willReturn(true);
+        $deleteList->expects($this->once())->method('execute')
+            ->with(['id_liste' => 7])->willReturn(true);
+        $deleteList->expects($this->once())->method('rowCount')->willReturn(1);
+        $this->dbMock->expects($this->once())->method('commit')->willReturn(true);
+
+        $this->assertTrue($this->dao->delete(7));
+    }
 }

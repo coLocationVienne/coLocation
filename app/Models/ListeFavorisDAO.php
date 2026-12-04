@@ -47,4 +47,33 @@ class ListeFavorisDAO extends DAO {
         $result = $stmt->fetch();
         return $result ? $this->hydrate($result) : null;
     }
+
+    public function delete(int $id): bool {
+        try {
+            $this->db->beginTransaction();
+
+            $deleteFavorites = $this->db->prepare(
+                "DELETE FROM favoris WHERE id_listeFavoris = :id_liste"
+            );
+            $deleteFavorites->execute(['id_liste' => $id]);
+
+            $deleteList = $this->db->prepare(
+                "DELETE FROM {$this->table_name} WHERE {$this->primary_key} = :id_liste"
+            );
+            $deleteList->execute(['id_liste' => $id]);
+
+            if ($deleteList->rowCount() !== 1) {
+                $this->db->rollBack();
+                return false;
+            }
+
+            return $this->db->commit();
+        } catch (\Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+            error_log("Favorite list deletion failed: " . $e->getMessage());
+            return false;
+        }
+    }
 }
