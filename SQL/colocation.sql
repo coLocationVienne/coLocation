@@ -197,21 +197,18 @@ CREATE TABLE `annonce_photo` (
 
 INSERT INTO `annonce_photo` (`id_annonce`, `id_photo`) VALUES
 (1, 1),
-(1, 2),
-(1, 3),
-(1, 4),
-(2, 5),
-(2, 6),
-(2, 7),
-(4, 8),
-(5, 9),
-(6, 10),
-(7, 11),
-(12, 15),
-(12, 16),
-(14, 18),
-(14, 19),
-(15, 20);
+(2, 2),
+(3, 3),
+(4, 4),
+(5, 5),
+(6, 6),
+(7, 7),
+(8, 8),
+(9, 9),
+(11, 10),
+(12, 11),
+(14, 12),
+(15, 13);
 
 -- --------------------------------------------------------
 
@@ -411,23 +408,19 @@ CREATE TABLE `photo` (
 --
 
 INSERT INTO `photo` (`id_photo`, `url`) VALUES
-(1, 'photos/annonce12/6a552320dce4c.jpg'),
-(2, 'photos/annonce12/6a552320dce4c.jpg'),
-(3, 'photos/annonce12/6a552320dce4c.jpg'),
-(4, 'photos/annonce12/6a552320dce4c.jpg'),
-(5, 'photos/annonce12/6a552320dce4c.jpg'),
-(6, 'photos/annonce12/6a552320dce4c.jpg'),
-(7, 'photos/annonce12/6a552320dce4c.jpg'),
-(8, 'photos/annonce12/6a552320dce4c.jpg'),
-(9, 'photos/annonce12/6a552320dce4c.jpg'),
-(10, 'photos/annonce12/6a552320dce4c.jpg'),
-(11, 'photos/annonce12/6a552320dce4c.jpg'),
-(15, 'photos/annonce12/6a5666db6c869.jpg'),
-(16, 'photos/annonce12/6a5667a5557e1.jpeg'),
-(17, 'photos/annonce_6a606fcbea1b2.jpg'),
-(18, 'photos/annonce_6a61b3e583d97.jpg'),
-(19, 'photos/annonce_6a61b3f484482.jpg'),
-(20, 'photos/annonce_6a6211ae1abe3.jpg');
+(1, 'photos/listings/annonce-1.jpg'),
+(2, 'photos/listings/annonce-2.jpg'),
+(3, 'photos/listings/annonce-3.jpg'),
+(4, 'photos/listings/annonce-4.jpg'),
+(5, 'photos/listings/annonce-5.jpg'),
+(6, 'photos/listings/annonce-6.jpg'),
+(7, 'photos/listings/annonce-7.jpg'),
+(8, 'photos/listings/annonce-8.jpg'),
+(9, 'photos/listings/annonce-9.jpg'),
+(10, 'photos/listings/annonce-11.jpg'),
+(11, 'photos/listings/annonce-12.jpg'),
+(12, 'photos/listings/annonce-14.jpg'),
+(13, 'photos/listings/annonce-15.jpg');
 
 -- --------------------------------------------------------
 
