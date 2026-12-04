@@ -55,6 +55,16 @@ Run the test suite inside the standalone container:
 docker-compose exec app php ./vendor/bin/phpunit
 ```
 
+### Updating an Existing Database
+
+MySQL initialization files only run when the database volume is first created. After pulling changes that include a database migration, apply it to an existing Docker database with:
+
+```bash
+docker compose exec -T db mysql -uroot -proot_password colocation < SQL/migrations/2026-12-04_replace_listing_photos.sql
+```
+
+This migration replaces the photos for the seeded announcements without deleting user-created announcements or resetting the database volume. It is safe to run more than once.
+
 ### GitHub Actions
 Every push to `main` or `develop` triggers an automated build and test cycle via GitHub Actions, ensuring the standalone image remains stable and functional.
 
